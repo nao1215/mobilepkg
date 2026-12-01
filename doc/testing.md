@@ -35,9 +35,11 @@ The same file relates two runs whose outputs must agree without knowing either o
 
 ## Mutation testing
 
-[gremlins](https://github.com/go-gremlins/gremlins) rewrites one expression at a time (a comparison, an arithmetic operator, a negated condition) and checks that some test fails. `.github/workflows/mutation.yml` mutates every package weekly and, on a pull request, only the lines it changes. Run it locally from the repository root with `gremlins unleash --workers 2 .`.
+[gomagi](https://github.com/nao1215/gomagi) rewrites one expression at a time (a comparison, an arithmetic operator, a negated condition) and checks that some test fails. `.github/workflows/mutation.yml` mutates every package on each pull request that touches Go code and weekly; the full run takes under a minute on a 32-CPU machine with `--workers 4`. Run it locally from the repository root with `gomagi run --workers 4 ./...` (install it with `go install github.com/nao1215/gomagi/cmd/gomagi@latest`).
 
 Recorded baseline (2026-11-19, gremlins v0.6.0, whole module): 659 killed, 422 lived, 210 not covered, 1 timed out. Test efficacy, killed / (killed + lived), is 60.96%; mutator coverage is 83.73%. The survivors cluster in the Android package reader (internal/platform/android/inspect.go 91, signing.go 53) and the DEX parser (internal/dex/parse.go 43), where an off-by-one or a negated check still reads the synthetic fixtures. CI reports the score and does not gate on it yet; a later gate may only check that the score does not fall below this value.
+
+The first gomagi run (2026-12-01, gomagi v0.1.0, `--workers 4`, whole module): 767 killed, 621 lived, 280 not covered, 3 timed out, a mutation score of 55.26%. gomagi applies more mutators than gremlins does by default, so the counts are not comparable with the gremlins baseline above.
 
 ## Paired CI benchmarks
 
