@@ -18,7 +18,7 @@ scenarios:
   - name: "inspect app.apk (default JSON)"
     steps:
       - fixture:
-          file: app.apk
+          path: app.apk
           from: ../../testdata/android/androgoat_rich.apk
       - run:
           command: mobilepkg inspect app.apk
@@ -30,7 +30,7 @@ scenarios:
   - name: "inspect --format markdown app.apk"
     steps:
       - fixture:
-          file: app.apk
+          path: app.apk
           from: ../../testdata/android/androgoat_rich.apk
       - run:
           command: mobilepkg inspect --format markdown app.apk
@@ -42,7 +42,7 @@ scenarios:
   - name: "inspect --fail-on warn app.apk (CI gate trips on AndroGoat)"
     steps:
       - fixture:
-          file: app.apk
+          path: app.apk
           from: ../../testdata/android/androgoat_rich.apk
       - run:
           command: mobilepkg inspect --fail-on warn app.apk
@@ -52,7 +52,7 @@ scenarios:
   - name: "inspect --baseline prev.json app.apk"
     steps:
       - fixture:
-          file: app.apk
+          path: app.apk
           from: ../../testdata/android/androgoat_rich.apk
       - run:
           command: mobilepkg inspect app.apk
@@ -67,10 +67,10 @@ scenarios:
   - name: "compare old.apk new.apk"
     steps:
       - fixture:
-          file: old.apk
+          path: old.apk
           from: ../../testdata/android/androgoat_rich.apk
       - fixture:
-          file: new.apk
+          path: new.apk
           from: ../../testdata/android/androgoat_rich.apk
       - run:
           command: mobilepkg compare old.apk new.apk

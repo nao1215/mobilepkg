@@ -12,7 +12,7 @@ scenarios:
   - name: diffing a package against its own baseline reports no changes
     steps:
       - fixture:
-          file: app.apk
+          path: app.apk
           from: ../../testdata/android/androgoat_rich.apk
       # Save a baseline report, then inspect the same APK against it.
       - run:
@@ -34,7 +34,7 @@ scenarios:
   - name: a missing baseline file is an error
     steps:
       - fixture:
-          file: app.apk
+          path: app.apk
           from: ../../testdata/android/androgoat_rich.apk
       - run:
           command: mobilepkg inspect --baseline no_such_baseline.json app.apk

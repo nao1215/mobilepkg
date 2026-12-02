@@ -20,7 +20,7 @@ scenarios:
   - name: inspect renders the Markdown report exactly
     steps:
       - fixture:
-          file: app.apk
+          path: app.apk
           from: ../../testdata/android/androgoat_rich.apk
       - run:
           command: mobilepkg inspect --format markdown app.apk
@@ -32,7 +32,7 @@ scenarios:
   - name: inspect writes the JSON report exactly
     steps:
       - fixture:
-          file: app.apk
+          path: app.apk
           from: ../../testdata/android/androgoat_rich.apk
       - run:
           command: mobilepkg inspect app.apk
@@ -44,7 +44,7 @@ scenarios:
   - name: compare writes the self-diff JSON exactly
     steps:
       - fixture:
-          file: app.apk
+          path: app.apk
           from: ../../testdata/android/androgoat_rich.apk
       - run:
           command: mobilepkg compare app.apk app.apk

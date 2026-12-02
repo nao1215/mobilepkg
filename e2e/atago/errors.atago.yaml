@@ -36,7 +36,7 @@ scenarios:
   - name: inspect rejects an unknown output format
     steps:
       - fixture:
-          file: app.apk
+          path: app.apk
           from: ../../testdata/android/androgoat_rich.apk
       - run:
           command: mobilepkg inspect --format xml app.apk
@@ -48,7 +48,7 @@ scenarios:
   - name: inspect rejects a file that is not a mobile package
     steps:
       - fixture:
-          file: notapkg.apk
+          path: notapkg.apk
           content: "this is not a zip archive"
       - run:
           command: mobilepkg inspect notapkg.apk

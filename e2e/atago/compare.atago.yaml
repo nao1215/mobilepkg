@@ -12,7 +12,7 @@ scenarios:
   - name: comparing a package with itself reports no identity or version change
     steps:
       - fixture:
-          file: app.apk
+          path: app.apk
           from: ../../testdata/android/androgoat_rich.apk
       - run:
           command: mobilepkg compare app.apk app.apk
@@ -33,7 +33,7 @@ scenarios:
   - name: diff is an alias for compare
     steps:
       - fixture:
-          file: app.apk
+          path: app.apk
           from: ../../testdata/android/androgoat_rich.apk
       - run:
           command: mobilepkg diff app.apk app.apk
@@ -45,7 +45,7 @@ scenarios:
   - name: compare requires two files
     steps:
       - fixture:
-          file: app.apk
+          path: app.apk
           from: ../../testdata/android/androgoat_rich.apk
       - run:
           command: mobilepkg compare app.apk
