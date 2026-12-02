@@ -12,7 +12,7 @@ scenarios:
   - name: "--fail-on error exits 1 on an app with error findings"
     steps:
       - fixture:
-          file: app.apk
+          path: app.apk
           from: ../../testdata/android/androgoat_rich.apk
       - run:
           command: mobilepkg inspect --fail-on error app.apk
@@ -22,7 +22,7 @@ scenarios:
   - name: "--fail-on warn also exits 1 (warnings present)"
     steps:
       - fixture:
-          file: app.apk
+          path: app.apk
           from: ../../testdata/android/androgoat_rich.apk
       - run:
           command: mobilepkg inspect --fail-on warn app.apk
@@ -32,7 +32,7 @@ scenarios:
   - name: "--fail-on embeds a failing verdict with triggering findings"
     steps:
       - fixture:
-          file: app.apk
+          path: app.apk
           from: ../../testdata/android/androgoat_rich.apk
       # The nonzero exit is expected here and deliberately not asserted: this
       # scenario is about the verdict embedded in stdout, which the gate emits
@@ -55,7 +55,7 @@ scenarios:
   - name: an unknown --fail-on threshold still trips the gate (lenient today)
     steps:
       - fixture:
-          file: app.apk
+          path: app.apk
           from: ../../testdata/android/androgoat_rich.apk
       - run:
           command: mobilepkg inspect --fail-on bogus app.apk

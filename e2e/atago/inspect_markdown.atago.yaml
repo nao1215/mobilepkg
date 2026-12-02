@@ -12,7 +12,7 @@ scenarios:
   - name: renders the report heading and package table
     steps:
       - fixture:
-          file: app.apk
+          path: app.apk
           from: ../../testdata/android/androgoat_rich.apk
       - run:
           command: mobilepkg inspect --format markdown app.apk
@@ -27,7 +27,7 @@ scenarios:
   - name: includes the Top Findings and Exported Components sections
     steps:
       - fixture:
-          file: app.apk
+          path: app.apk
           from: ../../testdata/android/androgoat_rich.apk
       - run:
           command: mobilepkg inspect --format markdown app.apk
@@ -40,7 +40,7 @@ scenarios:
   - name: md is accepted as an alias for markdown
     steps:
       - fixture:
-          file: app.apk
+          path: app.apk
           from: ../../testdata/android/androgoat_rich.apk
       - run:
           command: mobilepkg inspect --format md app.apk
