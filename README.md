@@ -58,6 +58,16 @@ go install github.com/nao1215/mobilepkg/cmd/mobilepkg@latest  # CLI
 go get github.com/nao1215/mobilepkg                           # library
 ```
 
+### Use Scoop (Windows)
+
+```bash
+scoop bucket add nao1215 https://github.com/nao1215/scoop-bucket
+```
+
+```bash
+scoop install mobilepkg
+```
+
 ### Download a release artifact
 
 The [release page](https://github.com/nao1215/mobilepkg/releases) has `tar.gz` archives for Linux and macOS, `zip` archives for Windows, and `.deb`, `.rpm` and `.apk` packages for Linux, all for `amd64`, `arm64` and `386`. Put the `mobilepkg` binary from an archive on your `PATH`, or install a package:
