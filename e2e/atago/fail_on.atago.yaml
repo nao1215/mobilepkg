@@ -34,12 +34,11 @@ scenarios:
       - fixture:
           path: app.apk
           from: ../../testdata/android/androgoat_rich.apk
-      # The nonzero exit is expected here and deliberately not asserted: this
-      # scenario is about the verdict embedded in stdout, which the gate emits
-      # either way (the exit code itself is pinned by the scenarios above).
+      # The gate trips (exit 1) and still emits the verdict in stdout.
       - run:
           command: mobilepkg inspect --fail-on error app.apk
       - assert:
+          exit_code: 1
           stdout:
             json: { path: "$.verdict.passed", equals: false }
       - assert:

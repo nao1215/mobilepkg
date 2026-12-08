@@ -9,7 +9,7 @@ The format is based on Keep a Changelog, and this project follows Semantic Versi
 ### Changed
 
 - Mutation testing runs with gomagi instead of gremlins and mutates every package on every pull request that touches Go code, in under a minute.
-- The E2E suite runs with atago v0.31.0, and the specs name fixture files with `path:` instead of the deprecated `file:`.
+- The E2E suite runs with the latest atago release (CI uses setup-atago's default `latest` instead of a pinned version), the specs name fixture files with `path:` instead of the deprecated `file:`, and the `--fail-on` verdict scenario asserts the gate's exit code 1 that atago v0.33.0 requires.
 - CI pins setup-himorime v0.2.1, which keeps the benchmark comment on a pull request and warns instead of failing the job when it cannot post it.
 
 ## [0.6.0] - 2026-11-19
