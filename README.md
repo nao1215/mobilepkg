@@ -21,7 +21,7 @@
 
 ![logo](./doc/image/mobilepkg_small_logo.png)
 
-mobilepkg inspects APK, AAB, APKS, XAPK, and IPA files for release triage and CI checks, and writes package metadata and security findings as JSON, Markdown, or RDJSONL. It reads the package as a zip archive and parses the manifest and DEX bytecode in-process, so it needs no Android SDK, Xcode, or device. It runs on Linux, Windows, and macOS (Go 1.26.11+).
+mobilepkg inspects APK, AAB, APKS, XAPK, and IPA files for release triage and CI checks, and writes package metadata and security findings as JSON, Markdown, or RDJSONL. It reads the package as a zip archive and parses the manifest and DEX bytecode in-process, so it needs no Android SDK, Xcode, or device. It runs on Linux, Windows, and macOS (Go 1.26.12+).
 
 In a GitHub Actions workflow:
 
@@ -51,7 +51,7 @@ For Android packages it reports manifest metadata, signing, permissions, exporte
 
 ### Use "go install"
 
-Requires Go 1.26.11 or later.
+Requires Go 1.26.12 or later.
 
 ```bash
 go install github.com/nao1215/mobilepkg/cmd/mobilepkg@latest  # CLI

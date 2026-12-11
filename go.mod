@@ -1,6 +1,6 @@
 module github.com/nao1215/mobilepkg
 
-go 1.26.11
+go 1.26.12
 
 require (
 	github.com/izinga/aab-parser v1.0.1
