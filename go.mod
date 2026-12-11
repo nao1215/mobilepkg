@@ -4,7 +4,7 @@ go 1.26.12
 
 require (
 	github.com/izinga/aab-parser v1.0.1
-	github.com/nao1215/markdown v1.1.2
+	github.com/nao1215/markdown v1.1.3
 	github.com/stretchr/testify v1.12.1
 	google.golang.org/protobuf v1.36.12
 	howett.net/plist v1.0.1
