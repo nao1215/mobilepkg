@@ -69,7 +69,7 @@ func TestInspectFile_IPA(t *testing.T) {
 
 ## AI assistants
 
-Using Claude Code, Copilot, Cursor, etc. is fine. Just review the output, make sure it follows the standards above, and confirm `make test && make lint` passes before committing.
+You may use an LLM to write a contribution. Do not add a `Co-authored-by:` trailer or a "Generated with" line for an AI tool. A pull request that has one is closed, because it shows this file was not read.
 
 ## Pull requests
 
