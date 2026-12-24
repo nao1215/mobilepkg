@@ -34,7 +34,7 @@ clean:
 	rm -rf .coverage
 
 tools:
-	go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.15.0
+	go install github.com/golangci/golangci-lint/v2/cmd/golangci-lint@v2.16.0
 	# @latest on purpose: local runs and CI (setup-atago's default "latest")
 	# both follow the newest atago, so a release that breaks a spec shows up
 	# immediately.
